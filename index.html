@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 የኔ ዓመት</title>
+<meta name="claude:search" content="A dark burgundy daily habit tracker for 2027 in Amharic. Tasks have start and pause timers, progress, a streak and a savings split calculator.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Ethiopic:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0506;--panel:#17090d;--wine:#6e0f24;--red:#d11f3c;--gold:#d8b36a;--text:#f7eeee;--mute:#b39a9e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font:16px/1.6 'Noto Sans Ethiopic',sans-serif}
+main{max-width:760px;margin:auto;padding:0 18px 60px}
+header{text-align:center;padding:56px 16px 40px;background:radial-gradient(ellipse at 50% 20%,var(--wine),var(--bg) 70%)}
+h1{font:400 clamp(110px,34vw,290px)/1 Anton,Impact,sans-serif;background:linear-gradient(#fff 35%,var(--red) 70%,var(--wine));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{font-size:clamp(22px,6vw,38px);font-weight:900;line-height:1.35}
+header small{display:block;color:var(--gold);margin-top:14px;font-size:15px}
+h2{font-size:26px;font-weight:900;margin:48px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--wine);text-align:center;padding:16px 0}
+.stats b{display:block;font:400 38px Anton,Impact,sans-serif;color:var(--gold)}
+.stats span{font-size:13px;color:var(--mute)}
+.bar{height:8px;background:var(--panel);margin:16px 0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wine),var(--red),var(--gold));transition:width .4s}
+.task{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--panel);padding:14px;margin-bottom:8px;border-left:3px solid var(--wine);border-radius:6px}
+.task.run{border-color:var(--gold);box-shadow:0 0 28px #d11f3c66}
+.task.done{opacity:.55}.task.done strong{text-decoration:line-through}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:6px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.check{width:40px;height:40px;border:2px solid var(--red);background:none;border-radius:50%;font-size:20px}
+.done .check{background:var(--red)}
+.task small{display:block;color:var(--mute);font-size:13px}
+.time{font:400 20px Anton,Impact,sans-serif;color:var(--gold);letter-spacing:1px}
+.go{background:var(--wine);padding:8px 14px;font-weight:600}
+.run .go{background:var(--red)}
+.plain{background:none;color:var(--mute);text-decoration:underline;margin-top:8px}
+blockquote{font-size:clamp(24px,6vw,36px);font-weight:900;line-height:1.4;text-align:center;padding:36px 10px;margin-top:48px;border-block:1px solid var(--wine);cursor:pointer}
+blockquote small{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-top:10px}
+.week div{display:flex;gap:16px;padding:10px 12px;border-bottom:1px solid #6e0f2466}
+.week b{min-width:52px;color:var(--gold)}
+.week .today{background:var(--wine);border-radius:6px}
+input{width:100%;font:inherit;padding:14px;background:var(--panel);color:var(--text);border:1px solid var(--wine);border-radius:6px}
+#split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#split div{background:var(--panel);padding:12px;border-radius:6px}
+#split b{display:block;font:400 26px Anton,Impact,sans-serif;color:var(--gold)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}</script>
+</head>
+<body>
+<header>
+<h1>2027</h1>
+<p>ይህ ዓመት<br>ራሴን የምቀይርበት ነው</p>
+<small>ተነሳሽነት ይመጣል ይሄዳል። ቃሌ ግን ይቆያል።</small>
+</header>
+<main>
+<div class="stats">
+<div><b id="day">1</b><span>የዓመቱ ቀን</span></div>
+<div><b id="left">364</b><span>የቀሩ ቀናት</span></div>
+<div><b id="streak">0</b><span>ተከታታይ ቀናት</span></div>
+</div>
+
+<h2>የዛሬ ስራዎች</h2>
+<p id="msg"></p>
+<div class="bar"><i id="fill"></i></div>
+<div id="list"></div>
+<button class="plain" id="reset">የዛሬን እንደ አዲስ ጀምር</button>
+
+<blockquote id="quote" tabindex="0"></blockquote>
+
+<h2>የሳምንቱ ትምህርት</h2>
+<div class="week" id="week"></div>
+
+<h2>ገንዘብ ክፍፍል</h2>
+<input id="money" type="number" inputmode="decimal" min="0" placeholder="የገባውን ብር ጻፍ">
+<div id="split"></div>
+</main>
+<script>
+const T=[['wake','የመጀመሪያ ሰዓት፦ ስልክ የለም','12:00 አልጋ፣ ውሃ፣ 3 ስራዎች',15],
+['gym','ጂም ወይም የእግር ጉዞ','ሰውነቴን አሰራለሁ',60],
+['wash','ገላ፣ ጥርስ፣ ቆዳ እንክብካቤ','ጸጉር በሳምንት 1–2 ጊዜ',20],
+['eng','እንግሊዝኛ እና የ2 ደቂቃ ቪዲዮ','ኮሚኒኬሽን',45],
+['edit','የደንበኛ ኤዲቲንግ','ያለ ስልክ፣ ሙሉ ትኩረት',180],
+['learn','የዛሬ ትምህርት','ተማር፣ ወዲያው ሞክር',60],
+['shoot','ቀረጻ ወይም ኤዲቲንግ','Impress Production',180],
+['client','ደንበኛ ማፈላለግ እና ፖስት','ገንዘብ የሚያመጣው ስራ',60],
+['clean','ጠረጴዛና ፋይሎችን ማጽዳት','ለነገ ዝግጁ',5],
+['money','የዛሬን ወጪ መመዝገብ','እያንዳንዱን ብር',5],
+['sleep','4:30 ላይ መተኛት','ስክሪን ጠፍቷል',0]];
+const W=[['እሁድ','Review፣ የካሜራ ጽዳት፣ hair treatment'],['ሰኞ','Gimbal balancing'],['ማክሰኞ','Camera settings'],['ረቡዕ','Camera angles'],['ሐሙስ','Log ቀረጻ'],['ዓርብ','Color grading'],['ቅዳሜ','Shoot day']];
+const Q=['ማንም ባያይህም ስራውን ስራ።','ትንሽ ቃል፣ በየቀኑ።','ካሜራው ውድ መሆን የለበትም፤ አይንህ ይሰልጥን።','ዛሬ ያቆጠብከው ነገ ነጻነትህ ነው።','ያልተሰማህ ቀንም ተገኝ።','አንድ ቀን ካመለጠህ፣ ጠዋት ተመለስ።'];
+const $=id=>document.getElementById(id),KEY='muluken2027';
+const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+let S={days:{}};
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let today,D;
+function load(){today=dk(new Date());D=S.days[today]=S.days[today]||{done:{},sec:{},run:null,at:0}}
+const secs=id=>(D.sec[id]||0)+(D.run===id?(Date.now()-D.at)/1000:0);
+const fmt=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function pause(){if(D.run){D.sec[D.run]=secs(D.run);D.run=null}}
+function render(){
+$('list').innerHTML=T.map(([id,n,s,m])=>`<div class="task ${D.done[id]?'done':''} ${D.run===id?'run':''}">
+<button class="check" data-c="${id}" aria-label="ተጠናቀቀ">${D.done[id]?'✓':''}</button>
+<div><strong>${n}</strong><small>${s}</small>${m?`<span class="time" id="t-${id}">${fmt(m*60-secs(id))}</span>`:''}</div>
+${m&&!D.done[id]?`<button class="go" data-g="${id}">${D.run===id?'አቁም':'ጀምር'}</button>`:'<span></span>'}</div>`).join('');
+const n=T.filter(t=>D.done[t[0]]).length;
+$('fill').style.width=n/T.length*100+'%';
+$('msg').textContent=n===T.length?'ዛሬን አሸንፈሃል። 🔥':`${n} ከ ${T.length} ተጠናቋል`;
+let d=new Date(),st=0;
+const full=x=>{const r=S.days[dk(x)];return r&&T.every(t=>r.done[t[0]])};
+if(!full(d))d.setDate(d.getDate()-1);
+while(full(d)){st++;d.setDate(d.getDate()-1)}
+$('streak').textContent=st;
+const now=new Date(),y=now.getFullYear(),num=Math.round((Date.UTC(y,now.getMonth(),now.getDate())-Date.UTC(2027,0,1))/864e5)+1;
+$('day').textContent=Math.min(365,Math.max(0,num));
+$('left').textContent=Math.min(365,Math.max(0,365-num));
+$('week').innerHTML=W.map((w,i)=>`<div class="${i===now.getDay()?'today':''}"><b>${w[0]}</b><span>${w[1]}</span></div>`).join('');
+}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+const {c,g}=b.dataset;
+if(c){if(D.run===c)pause();D.done[c]=!D.done[c]}
+if(g){const was=D.run===g;pause();if(!was){D.run=g;D.at=Date.now()}}
+save();render()};
+$('reset').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='እርግጠኛ ነህ? እንደገና ንካ';return}
+delete S.days[today];delete b.dataset.sure;b.textContent='የዛሬን እንደ አዲስ ጀምር';load();save();render()};
+let qi=new Date().getDate()%Q.length;
+const q=()=>$('quote').innerHTML=Q[qi]+'<small>ለሌላ ንካ</small>';
+$('quote').onclick=()=>{qi=(qi+1)%Q.length;q()};
+$('quote').onkeydown=e=>{if(e.key==='Enter')$('quote').click()};
+function split(){const v=+$('money').value||0;
+$('split').innerHTML=[['መሰረታዊ ወጪ',50],['ቁጠባ',20],['ስራ',20],['ለራስ',10]].map(([n,p])=>`<div>${n} ${p}%<b>${Math.round(v*p/100).toLocaleString()} ብር</b></div>`).join('')}
+$('money').oninput=split;
+load();render();q();split();
+setInterval(()=>{if(dk(new Date())!==today){pause();load();save();render();return}
+const id=D.run;if(!id)return;const t=T.find(x=>x[0]===id),rem=t[3]*60-secs(id);
+if(rem<=0){pause();D.sec[id]=t[3]*60;D.done[id]=true;save();render();if(navigator.vibrate)navigator.vibrate(300);return}
+$('t-'+id).textContent=fmt(rem)},500);
+</script>
+</body>
+</html>
