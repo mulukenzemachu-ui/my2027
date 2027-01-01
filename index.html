@@ -277,7 +277,7 @@ $('gear').onchange=e=>{const i=e.target.dataset.price;if(i!==undefined){S.gear[i
 for(const k of ['gear','dream','plan'])$('in-'+k).onkeydown=e=>{if(e.key==='Enter')add(k)};
 $('saved').onclick=()=>{const v=+$('money').value||0;if(v<=0)return;const f=v*.2,s=v*.2;S.fund+=f;S.bank+=s;S.log.push([f,s,v,today]);$('money').value='';split();save();extra()};
 $('money').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
-$('undo').onclick=()=>{const l=S.log.pop();if(!l)return;S.fund-=l[0];S.bank-=l[1];save();extra()};
+$('undo').onclick=()=>{const l=S.log[S.log.length-1];if(!l)return;if(l[0]>S.fund+.001){$('bank').textContent='ይህ ብር ዕቃ ተገዝቶበታል፤ መሰረዝ አይቻልም።';return}S.log.pop();S.fund-=l[0];S.bank-=l[1];save();extra()};
 $('prev').onclick=()=>{cm.setMonth(cm.getMonth()-1);cal()};$('next').onclick=()=>{cm.setMonth(cm.getMonth()+1);cal()};
 $('gd').onchange=e=>{if(e.target.value){const d=new Date(e.target.value+'T12:00');cm=new Date(d.getFullYear(),d.getMonth(),1);cal();pick(d)}};
 $('conv').onclick=()=>{const d=+$('ed').value,m=+$('em').value,y=+$('ey').value;const g=greg(y,m,d),c=eth(g);
