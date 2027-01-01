@@ -17,6 +17,8 @@ h1{font:400 clamp(110px,34vw,290px)/1 Anton,Impact,sans-serif;background:linear-
 header p{font-size:clamp(22px,6vw,38px);font-weight:900;line-height:1.35}
 header small{display:block;color:var(--gold);margin-top:14px;font-size:15px}
 h2{font-size:26px;font-weight:900;margin:48px 0 14px}
+#daily{max-width:520px;margin:22px auto 0;padding:14px 18px;background:#0a0506b3;border:1px solid var(--gold);border-radius:12px}
+#daily span{color:var(--gold);font-size:12px;letter-spacing:1px}header #daily p{font-size:18px;font-weight:600;line-height:1.6}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--wine);text-align:center;padding:16px 0}
 .stats b{display:block;font:400 38px Anton,Impact,sans-serif;color:var(--gold)}
 .stats span{font-size:13px;color:var(--mute)}
@@ -77,75 +79,76 @@ select{width:100%;font:inherit;padding:9px;background:var(--bg);color:var(--text
 <header>
 <h1>2027</h1>
 <p>ይህ ዓመት<br>ራሴን የምቀይርበት ነው</p>
-<small>ተነሳሽነት ይመጣል ይሄዳል። ቃሌ ግን ይቆያል።</small>
-<button id="open">📊 ዳሽቦርድ</button>
+<div id="daily"><span></span><p></p></div>
+<button id="open">📊 Dashboard</button>
 </header>
 <main>
-<section id="dash"><h2>📊 ዳሽቦርድ</h2><button class="btn" id="close">‹ ተመለስ</button><div id="rep"></div>
-<h2>ወጪ መዝግብ</h2><div class="row"><input id="xn" placeholder="ለምን?"><input id="xa" type="number" inputmode="decimal" placeholder="ብር"><button class="btn" id="xadd">+</button></div>
-<h2>ወርሃዊ ትንበያ</h2><div class="row"><input id="pa" type="number" inputmode="decimal" placeholder="አንድ ገቢ (ብር)"><input id="pt" type="number" placeholder="በወር ስንት ጊዜ"></div><div class="box" id="proj"></div></section>
+<section id="dash"><h2>📊 Dashboard</h2><button class="btn" id="close">‹ Back</button><div id="rep"></div>
+<h2>Gear List ➕</h2><div class="row"><input id="gn" placeholder="የሚያስፈልግህ ዕቃ"><input id="gp" type="number" inputmode="decimal" placeholder="ዋጋ (ብር)"><button class="btn" id="gadd">+</button></div>
+<h2>ወጪ ጨምር (Expense)</h2><div class="row"><input id="xn" placeholder="ለምን?"><input id="xa" type="number" inputmode="decimal" placeholder="ብር"><button class="btn" id="xadd">+</button></div>
+<h2>Monthly Forecast</h2><div class="row"><input id="pa" type="number" inputmode="decimal" placeholder="አንድ ገቢ (ብር)"><input id="pt" type="number" placeholder="በወር ስንት ጊዜ"></div><div class="box" id="proj"></div></section>
 <section id="editor"><h2 id="ed-title"></h2><div id="ed-msg" class="box" hidden></div><div id="ed-list"></div>
-<button class="plain" id="ed-add">+ አዲስ ስራ</button>
-<label class="opt"><input type="checkbox" id="ed-auto" checked><span>ደቂቃ ስቀይር ሌሎቹን ራስ-ሰር አመጣጥን</span></label>
+<button class="plain" id="ed-add">+ New Task</button>
+<label class="opt"><input type="checkbox" id="ed-auto" checked><span>Auto balance፦ ደቂቃ ስቀይር ሌሎቹን አስተካክል</span></label>
 <label class="opt"><input type="checkbox" id="ed-all"><span>ይህን ዝርዝር ለሁሉም ቀጣይ ቀናት አድርገው</span></label>
-<div class="row"><button class="btn" id="ed-save">✓ አስቀምጥ</button><button class="plain" id="ed-cancel">ተው</button></div></section>
+<div class="row"><button class="btn" id="ed-save">✓ Save</button><button class="plain" id="ed-cancel">Cancel</button></div></section>
 <div class="stats">
-<div><b id="day">1</b><span>የዓመቱ ቀን</span></div>
-<div><b id="left">364</b><span>የቀሩ ቀናት</span></div>
-<div><b id="streak">0</b><span>ተከታታይ ቀናት</span></div>
+<div><b id="day">1</b><span>Day of Year</span></div>
+<div><b id="left">364</b><span>Days Left</span></div>
+<div><b id="streak">0</b><span>Streak 🔥</span></div>
 </div>
 
 <div class="box" id="info" hidden></div>
-<h2>የዛሬ ስራዎች</h2>
+<h2>Today's Tasks</h2>
 <p id="msg"></p>
 <div class="bar"><i id="fill"></i></div>
 <div id="list"></div>
-<div class="row"><button class="btn" id="edit-today">✎ ዛሬን አስተካክል</button><button class="btn" id="edit-tom">🗓 ለነገ አቅድ</button></div>
-<button class="plain" id="reset">የዛሬን እንደ አዲስ ጀምር</button>
+<div class="row"><button class="btn" id="edit-today">✎ Edit Today</button><button class="btn" id="edit-tom">🗓 Plan Tomorrow</button></div>
+<button class="plain" id="reset">Reset Today</button>
 
 <blockquote id="quote" tabindex="0"></blockquote>
 
-<h2>የሳምንቱ ትምህርት</h2>
+<h2>Weekly Class</h2>
 <div class="week" id="week"></div>
 
-<h2 id="voc-h">📖 የእንግሊዝኛ ቃላት</h2>
+<h2 id="voc-h">📖 English Vocabulary</h2>
 <div class="row"><input id="vw" placeholder="English word"><input id="vm" placeholder="ትርጉም"><button class="btn" id="vadd">+</button></div>
 <div id="voc"></div>
 
-<h2>ገንዘብ ክፍፍል</h2>
+<h2>Money Split</h2>
 <input id="money" type="number" inputmode="decimal" min="0" placeholder="የገባውን ብር ጻፍ">
 <div id="split"></div>
 <div class="row"><button class="btn" id="saved">✓ ቆጥቤያለሁ</button><button class="plain" id="undo">የመጨረሻውን ሰርዝ</button></div>
 <div class="box" id="bank"></div>
-<h2>የ Production ዕቃዎች</h2><div id="gear"></div>
+<h2>Production Gear</h2><div class="box" id="gtotal"></div><div id="gear"></div>
 <div class="row"><input id="in-gear" placeholder="ዕቃ ጨምር፣ Enter"><button class="btn" data-add="gear">+</button></div>
 <h2>ህልሞቼ</h2><div id="dream"></div>
 <div class="row"><input id="in-dream" placeholder="ህልም ጨምር"><button class="btn" data-add="dream">+</button></div>
 <h2>እቅዶቼ</h2><div id="plan"></div>
 <div class="row"><input id="in-plan" placeholder="እቅድ ጨምር"><button class="btn" data-add="plan">+</button></div>
-<h2>Calendar</h2>
+<h2>Calendar 🗓</h2>
 <div class="row"><button class="btn" id="prev">‹</button><span id="mon" style="text-align:center"></span><button class="btn" id="next">›</button></div>
 <div class="cal" id="cal"></div><div class="box" id="picked"></div>
 <div class="row"><span>የፈረንጅ ቀን → የኢትዮጵያ</span><input type="date" id="gd"></div>
 <div class="row"><input id="ed" type="number" placeholder="ቀን"><input id="em" type="number" placeholder="ወር"><input id="ey" type="number" placeholder="ዓ.ም"><button class="btn" id="conv">ቀይር</button></div>
 </main>
 <script>
-const BASE=[['wake','ጠዋት መነሳት','አልጋ፣ ውሃ፣ የዛሬ 3 ስራዎች (ስልክ የለም)',15,360],
-['gym','ጂም ወይም የእግር ጉዞ','ሰውነቴን አሰራለሁ',60,375],
-['wash','ገላ፣ ጥርስ፣ ቆዳ እንክብካቤ','ጸጉር በሳምንት 1–2 ጊዜ',20,435],
-['eng','እንግሊዝኛ ልምምድ','ተማር፣ ከዛ 2 ደቂቃ እየተናገርክ ራስህን ቅረጽ',45,480],
-['edit','የደንበኛ ኤዲቲንግ','ያለ ስልክ፣ ሙሉ ትኩረት',180,525],
-['learn','የዛሬ ትምህርት','ተማር፣ ወዲያው ሞክር',60,705],
-['shoot','ቀረጻ ወይም ኤዲቲንግ','Impress Production',180,825],
-['client','ደንበኛ ማፈላለግ እና ፖስት','ገንዘብ የሚያመጣው ስራ',60,1020],
-['clean','ጠረጴዛና ፋይሎችን ማጽዳት','ለነገ ዝግጁ',5,1080],
+const BASE=[['wake','Morning Routine','አልጋ፣ ውሃ፣ የዛሬ 3 ስራዎች (ስልክ የለም)',15,360],
+['gym','Gym ወይም Walk','ሰውነቴን አሰራለሁ',60,375],
+['wash','Shower፣ ጥርስ እና Skincare','ጸጉር በሳምንት 1–2 ጊዜ',20,435],
+['eng','English Practice','ተማር፣ ከዛ 2 ደቂቃ እየተናገርክ ራስህን ቅረጽ',45,480],
+['edit','Client Editing','ያለ ስልክ፣ ሙሉ ትኩረት',180,525],
+['learn','Today\'s Lesson','ተማር፣ ወዲያው ሞክር',60,705],
+['shoot','Shooting ወይም Editing','Impress Production',180,825],
+['client','Client ፍለጋ እና Post','ገንዘብ የሚያመጣው ስራ',60,1020],
+['clean','Desk እና Files ማጽዳት','ለነገ ዝግጁ',5,1080],
 ['money','የዛሬን ወጪ መመዝገብ','እያንዳንዱን ብር',5,1085],
 ['sleep','መተኛት','ስክሪን ጠፍቷል',0,1350]].map(([id,n,s,m,at])=>({id,n,s,m,at}));
 const SUB={
 wake:{'ጠዋት':['አልጋ ማንጠፍ','ውሃ መጠጣት','የዛሬ 3 ስራዎችን ማቀድ','ስልክ አለመንካት']},
-gym:{'ዝግጅት':['ጫማ፣ ውሃ፣ ፎጣ','5–10 ደቂቃ ማሟሟቅ'],'እግር (Leg)':['Squat 3×12','Lunges 3×10 በእያንዳንዱ እግር','Calf raise 3×15'],'ሰውነት':['Push-up 3×10','Plank 3×30 ሰከንድ'],'ካርዲዮ / ስፖርት':['ፈጣን እርምጃ ወይም ሩጫ 20 ደቂቃ','ገመድ ዝላይ'],'ማጠቃለያ':['መለጠጥ (stretching)']},
-wash:{'በየቀኑ':['ጥርስ መቦረሽ (ጠዋትና ማታ)','ገላ መታጠብ','ፊት ማጠብ','ቅባት መቀባት','የጸሐይ መከላከያ (sunscreen)'],'በሳምንት':['ጸጉር መታጠብ|0,3','ጸጉር ቅባት / treatment|0','ጥፍር መቁረጥ|0','የሰውነት ቆዳ ማሸት (scrub)|6','የጥርስ ክር (floss)|1,3,5']},
-eng:{'ተማር':['5 አዲስ ቃላት ጻፍና በዓረፍተ ነገር ተጠቀም','10 ደቂቃ English ቪዲዮ ስማ'],'ተለማመድ':['ከቪዲዮው 5 ዓረፍተ ነገር እየደገምክ ተናገር (shadowing)','5 ዓረፍተ ነገር ስለ ዛሬ ጻፍ'],'2 ደቂቃ ቪዲዮ':['ራስህን 2 ደቂቃ እየተናገርክ ቅረጽ','ቪዲዮውን አይተህ 1 የሚሻሻል ነገር ጻፍ']}};
+gym:{'Warm-up':['ጫማ፣ ውሃ፣ ፎጣ','5–10 ደቂቃ ማሟሟቅ'],'Leg Day':['Squat 3×12','Lunges 3×10 በእያንዳንዱ እግር','Calf raise 3×15'],'Body':['Push-up 3×10','Plank 3×30 ሰከንድ'],'Cardio / Sport':['ፈጣን እርምጃ ወይም ሩጫ 20 ደቂቃ','ገመድ ዝላይ'],'Cool down':['መለጠጥ (stretching)']},
+wash:{'Daily':['ጥርስ መቦረሽ (ጠዋትና ማታ)','ገላ መታጠብ','ፊት ማጠብ','ቅባት መቀባት','የጸሐይ መከላከያ (sunscreen)'],'Weekly':['ጸጉር መታጠብ|0,3','ጸጉር ቅባት / treatment|0','ጥፍር መቁረጥ|0','የሰውነት ቆዳ ማሸት (scrub)|6','የጥርስ ክር (floss)|1,3,5']},
+eng:{'Learn':['5 አዲስ ቃላት ጻፍና በዓረፍተ ነገር ተጠቀም','10 ደቂቃ English ቪዲዮ ስማ'],'Practice':['ከቪዲዮው 5 ዓረፍተ ነገር እየደገምክ ተናገር (shadowing)','5 ዓረፍተ ነገር ስለ ዛሬ ጻፍ'],'2-Minute Video':['ራስህን 2 ደቂቃ እየተናገርክ ቅረጽ','ቪዲዮውን አይተህ 1 የሚሻሻል ነገር ጻፍ']}};
 const subDef=id=>Object.entries(SUB[id]||{}).flatMap(([g,a])=>a.map(x=>{const[t,w]=x.split('|');return{g,t,w:w?w.split(',').map(Number):null}}));
 const DN=['እሁድ','ሰኞ','ማክሰኞ','ረቡዕ','ሐሙስ','ዓርብ','ቅዳሜ'];
 const W=[['እሁድ','Review፣ የካሜራ ጽዳት፣ hair treatment'],['ሰኞ','Gimbal balancing'],['ማክሰኞ','Camera settings'],['ረቡዕ','Camera angles'],['ሐሙስ','Log ቀረጻ'],['ዓርብ','Color grading'],['ቅዳሜ','Shoot day']];
@@ -167,6 +170,8 @@ const per=v=>{const h=Math.floor(v/60)%24;return h<6?'ሌሊት':h<12?'ጠዋት
 const hm=v=>{const h=Math.floor(v/60)%24;return ((h+6)%12||12)+':'+String(v%60).padStart(2,'0')};
 const range=t=>{const a=t.at,b=(a+t.m)%1440;return per(a)+' '+hm(a)+(t.m?' – '+(per(b)!==per(a)?per(b)+' ':'')+hm(b):'')};
 let today,D,opened=null;
+const REN={wake:['ጠዋት መነሳት','Morning Routine'],gym:['ጂም ወይም የእግር ጉዞ','Gym ወይም Walk'],wash:['ገላ፣ ጥርስ፣ ቆዳ እንክብካቤ','Shower፣ ጥርስ እና Skincare'],eng:['እንግሊዝኛ ልምምድ','English Practice'],edit:['የደንበኛ ኤዲቲንግ','Client Editing'],learn:['የዛሬ ትምህርት','Today\'s Lesson'],shoot:['ቀረጻ ወይም ኤዲቲንግ','Shooting ወይም Editing'],client:['ደንበኛ ማፈላለግ እና ፖስት','Client ፍለጋ እና Post'],clean:['ጠረጴዛና ፋይሎችን ማጽዳት','Desk እና Files ማጽዳት']};
+for(const l of [S.tpl,...Object.values(S.plans),...Object.values(S.days).map(r=>r.tasks)])(l||[]).forEach(t=>{const r=REN[t.id];if(r&&t.n===r[0])t.n=r[1]});
 function load(){today=dk(new Date());D=S.days[today]=S.days[today]||{done:{},sec:{},run:null,at:0};D.tasks=D.tasks||copy(S.plans[today]||S.tpl||BASE);D.sub=D.sub||{};D.top=D.top||['','','']}
 const secs=id=>(D.sec[id]||0)+(D.run===id?(Date.now()-D.at)/1000:0);
 const fmt=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
@@ -177,14 +182,14 @@ if(id==='wake')h+='<h4>የዛሬ 3 ስራዎች</h4>'+D.top.map((v,i)=>`<div cla
 subs(id).forEach((x,i)=>{if(x.g!==g){g=x.g;h+=`<h4>${esc(g)}</h4>`}
 const now=x.w&&x.w.includes(day);
 h+=`<label class="${now?'now':''}"><input type="checkbox" data-sc="${i}" ${ck[x.t]?'checked':''}><span>${esc(x.t)}${x.w?` <small>(${x.w.map(d=>DN[d]).join('፣ ')}${now?' • ዛሬ':''})</small>`:''}</span><button class="plain" data-sdel="${i}" aria-label="ሰርዝ">✕</button></label>`});
-if(id==='eng')h+='<button class="plain" data-voc="1">📖 ቃላት ዝርዝር ክፈት</button>';
+if(id==='eng')h+='<button class="plain" data-voc="1">📖 Vocabulary ክፈት</button>';
 return `<div class="sub">${h}<div class="row"><input id="sub-in" placeholder="ነገር ጨምር"><button class="btn" data-sadd="1">+</button></div></div>`}
 function render(){
 const L=D.tasks;
 $('list').innerHTML=L.map(({id,n,s,m,at})=>`<div class="task ${D.done[id]?'done':''} ${D.run===id?'run':''}">
 <button class="check" data-c="${id}" aria-label="ተጠናቀቀ">${D.done[id]?'✓':''}</button>
 <button class="info" data-o="${id}" aria-expanded="${opened===id}"><span class="rng">${range({at,m})}${m?` · ${m} ደቂቃ`:''}</span><strong>${esc(n)}</strong> ${opened===id?'▴':'▾'}<small>${esc(s||'')}</small>${m?`<span class="time" id="t-${id}">${fmt(m*60-secs(id))}</span>`:''}</button>
-${m&&!D.done[id]?`<button class="go" data-g="${id}">${D.run===id?'አቁም':'ጀምር'}</button>`:'<span></span>'}</div>${opened===id?details(id):''}`).join('');
+${m&&!D.done[id]?`<button class="go" data-g="${id}">${D.run===id?'Pause':'Start'}</button>`:'<span></span>'}</div>${opened===id?details(id):''}`).join('');
 const n=L.filter(t=>D.done[t.id]).length;
 $('fill').style.width=(L.length?n/L.length*100:0)+'%';
 $('msg').textContent=L.length&&n===L.length?'ዛሬን አሸንፈሃል። 🔥':`${n} ከ ${L.length} ተጠናቋል`;
@@ -212,7 +217,7 @@ if(t.dataset.sc!==undefined){const x=subs(opened)[t.dataset.sc];(D.sub[opened]=D
 if(t.dataset.top!==undefined){D.top[t.dataset.top]=t.value;save()}};
 $('list').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='sub-in')addSub()};
 $('reset').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='እርግጠኛ ነህ? እንደገና ንካ';return}
-delete S.days[today];delete b.dataset.sure;b.textContent='የዛሬን እንደ አዲስ ጀምር';load();save();render()};
+delete S.days[today];delete b.dataset.sure;b.textContent='Reset Today';load();save();render()};
 let qi=new Date().getDate()%Q.length;
 const q=()=>$('quote').innerHTML=Q[qi]+'<small>ለሌላ ንካ</small>';
 $('quote').onclick=()=>{qi=(qi+1)%Q.length;q()};
@@ -220,7 +225,12 @@ $('quote').onkeydown=e=>{if(e.key==='Enter')$('quote').click()};
 function split(){const v=+$('money').value||0;
 $('split').innerHTML=[['መሰረታዊ ወጪ',50],['ቁጠባ',20],['ስራ',20],['ለራስ',10]].map(([n,p])=>`<div>${n} ${p}%<b>${Math.round(v*p/100).toLocaleString()} ብር</b></div>`).join('')}
 $('money').oninput=split;
-load();render();q();split();
+const EN=["Start small today. Your dream grows one day at a time.","You don't have to be perfect. Just show up.","Every edit you finish makes you better.","A slow day still counts. Keep moving.","Your future studio is built by today's work.","Discipline will carry you when motivation leaves.","Missed a day? Come back. That is strength.","Practice now, and confidence will follow.","One client can open the next door.","Don't compare. Beat yesterday's you.","Save a little. Freedom is built slowly.","Hard now, easier later. Stay with it.","Your skill is the best camera you own.","Finish one thing before you start another.","Keep the promise you made to yourself.","Dream big, then do the next small step."];
+const AM=["ህልምህ ዛሬ በምትሰራው ትንሽ ስራ ይጀምራል።","ተስፋ አትቁረጥ፤ ቀስ ብሎ መሄድም መሄድ ነው።","ዛሬ ባይመችህም አንድ ነገር ስራ።","ትላንትን ሳይሆን ዛሬን ተጠቀምበት።","ትንሽ ትንሽ ቁጠባ ትልቅ ዕቃ ይገዛል።","ያቋረጥክበትን ዛሬ እንደገና ጀምር።","ችሎታ በየቀኑ ልምምድ ይመጣል።","ለራስህ የገባኸውን ቃል አክብር።","ሌሎችን አትመልከት፤ ከራስህ ጋር ተወዳደር።","የዛሬ ድካምህ የነገ ኩራትህ ነው።","አንድ ስራ ጨርስ፣ ከዛ ወደ ቀጣዩ።","መሳሳት መማር ነው፤ አትፍራ።","ትዕግስት ይኑርህ፤ ፍሬው ይመጣል።","ስልኩን አስቀምጥ፣ ህልምህን አንሳ።","በራስህ እመን፤ ጅምርህ ጥሩ ነው።","ዛሬም ተገኝ። ያ ብቻ ትልቅ ድል ነው።"];
+function daily(){const d=new Date(),n=Math.max(0,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2027,0,1))/864e5)),en=n%2===0;
+$('daily').firstChild.textContent=(en?"TODAY'S MOTIVATION":'የዛሬ ብርታት')+' · '+d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+$('daily').lastChild.textContent=(en?EN:AM)[Math.floor(n/2)%16]}
+load();render();q();split();daily();
 
 const M=['መስከረም','ጥቅምት','ኅዳር','ታኅሣሥ','ጥር','የካቲት','መጋቢት','ሚያዝያ','ግንቦት','ሰኔ','ሐምሌ','ነሐሴ','ጳጉሜ'];
 const jdn=d=>Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)+2440588;
@@ -235,7 +245,10 @@ S.fund=S.fund||0;S.bank=S.bank||0;S.log=S.log||[];
 S.gear=S.gear||list(['የስልክ Tripod','Lavalier ማይክሮፎን','LED light','External SSD','የራሴ Gimbal','ሁለተኛ Light','የራሴ Camera']);
 S.dream=S.dream||list(['የራሴ Production studio','ቋሚ ደንበኞች ያሉት Impress Production','የራሴ Camera እና lens set']);
 S.plan=S.plan||list(['በስልክ 3 sample ቪዲዮ መስራት','የመጀመሪያ ከፋይ ደንበኛ ማግኘት','በየወሩ ለዕቃ መቆጠብ','ገቢ ሲያድግ አንድ አንድ ዕቃ መግዛት']);
-function extra(){
+function totals(){const w=S.gear.filter(x=>!x.ok),t=w.reduce((a,x)=>a+(x.p||0),0),none=w.filter(x=>!x.p).length;
+return{t,none,left:Math.max(0,t-S.fund),paid:S.gear.reduce((a,x)=>a+(x.paid||0),0)}}
+function extra(){const g=totals();
+$('gtotal').innerHTML=`Total፦ <b>${br(g.t)}</b><br>Gear Fund፦ <b>${br(S.fund)}</b><br>የቀረ፦ <b>${br(g.left)}</b>${g.none?`<br><small>${g.none} ዕቃ ገና ዋጋ የለውም</small>`:''}`;
 $('bank').innerHTML=`ለዕቃ የተቀመጠ፦ <b>${br(S.fund)}</b><br>ቁጠባ፦ <b>${br(S.bank)}</b>`;
 const first=S.gear.findIndex(x=>!x.ok);
 $('gear').innerHTML=S.gear.map((x,i)=>`<div class="box"><div class="row"><span class="${x.ok?'off':''}">${i+1}. ${esc(x.n)}</span><button class="plain" data-del="gear:${i}">✕</button></div>${x.ok?'✅ ተገዝቷል':`<div class="row"><input type="number" data-price="${i}" value="${x.p||''}" placeholder="ዋጋ በብር"></div>${x.p?`<div class="bar"><i style="width:${Math.min(100,S.fund/x.p*100)}%"></i></div>${S.fund>=x.p?`<button class="btn" data-buy="${i}">${i===first?'አሁን ግዛው! ':''}ገዝቼዋለሁ</button>`:`${br(x.p-S.fund)} ይቀራል`}`:''}`}</div>`).join('');
@@ -246,7 +259,7 @@ let sel=new Date();
 function pick(d){sel=d;const k=dk(d),now=new Date();now.setHours(0,0,0,0);const past=d<now;
 const l=past?tasksOf(S.days[k]):planOf(k);
 $('picked').innerHTML=`${es(d)}<br>${gs(d)}<br>`+(past?`የተጠናቀቁ ስራዎች፦ ${done(d)}/${l.length}`:
-`${S.plans[k]?'📌 የራሱ እቅድ አለው<br>':''}${l.map(t=>`<small style="display:block">${range(t)} · ${esc(t.n)}</small>`).join('')}<div class="row"><button class="btn" data-ed="${k}">✎ አስተካክል</button>${k===today?'<button class="btn" data-ed="tom">For Tomorrow</button>':''}</div>`)}
+`${S.plans[k]?'📌 የራሱ እቅድ አለው<br>':''}${l.map(t=>`<small style="display:block">${range(t)} · ${esc(t.n)}</small>`).join('')}<div class="row"><button class="btn" data-ed="${k}">✎ Edit</button>${k===today?'<button class="btn" data-ed="tom">For Tomorrow</button>':''}</div>`)}
 function cal(){const y=cm.getFullYear(),m=cm.getMonth(),n=new Date(y,m+1,0).getDate();
 $('mon').textContent=cm.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
 let h=['እሑ','ሰኞ','ማክ','ረቡ','ሐሙ','ዓር','ቅዳ'].map(x=>`<b>${x}</b>`).join('')+'<i></i>'.repeat(cm.getDay());
@@ -296,14 +309,15 @@ const days=[];for(let d=new Date(y,m-1,now.getDate());d>=start;d.setDate(d.getDa
 const md=days.filter(d=>d.getMonth()===m-1&&d.getFullYear()===y);
 const has=(d,id)=>{const r=S.days[dk(d)];return !!(r&&r.done[id])};
 $('rep').innerHTML=`<h2>${now.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2>`
-+card([['የወሩ ገቢ',br(mi)],['የዓመቱ ገቢ',br(yi)],['የዓመቱ ወጪ',br(spent)],['ቁጠባ',br(S.bank)],['ለዕቃ የተቀመጠ',br(S.fund)],['የተገዙ ዕቃዎች',S.gear.filter(x=>x.ok).length+' / '+S.gear.length]])
-+'<h2>የወሩ ገቢ ክፍፍል</h2>'+P.map(([n,p])=>line(n,p,1,br(mi*p))).join('')
-+'<h2>ገቢ በየወሩ</h2>'+months.map((v,i)=>line(new Date(y,i,1).toLocaleDateString('en-GB',{month:'short'}),v,top,br(v))).join('')
-+'<h2>ስራዎች በዚህ ወር</h2>'+(S.tpl||BASE).map(t=>{const n=md.filter(d=>has(d,t.id)).length;return line(esc(t.n),n,md.length,n+'/'+md.length)}).join('')
-+'<h2>ያለፉት 7 ቀናት</h2>'+days.slice(0,7).map(d=>{const l=tasksOf(S.days[dk(d)]),ok=l.filter(t=>has(d,t.id)),no=l.filter(t=>!has(d,t.id));return `<div class="box"><b>${es(d)}</b><br>✅ ${ok.map(t=>esc(t.n)).join('፣ ')||'—'}<br>${dk(d)===today?'⏳ የቀሩ':'❌ የተዘለሉ'}፦ ${no.map(t=>esc(t.n)).join('፣ ')||'—'}</div>`}).join('')
-+'<h2>የዕቃ ዕቅድ</h2>'+S.gear.map(x=>line(esc(x.n),x.ok?1:x.p?Math.min(S.fund,x.p):0,x.ok?1:x.p,x.ok?'✅':x.p?br(x.p):'ዋጋ የለም')).join('')
-+'<h2>የወጪ መዝገብ</h2>'+(S.exp.slice(-10).reverse().map(x=>`<div class="box">${esc(x[0])} · ${br(x[1])} · ${x[2]}</div>`).join('')||'<div class="box">ገና ወጪ አልተመዘገበም</div>')}
++card([['Monthly Income',br(mi)],['Yearly Income',br(yi)],['Yearly Expense',br(spent)],['Savings',br(S.bank)],['Gear Fund',br(S.fund)],['Gear Bought',S.gear.filter(x=>x.ok).length+' / '+S.gear.length]])
++'<h2>የወሩ Income Split</h2>'+P.map(([n,p])=>line(n,p,1,br(mi*p))).join('')
++'<h2>Income by Month</h2>'+months.map((v,i)=>line(new Date(y,i,1).toLocaleDateString('en-GB',{month:'short'}),v,top,br(v))).join('')
++'<h2>Tasks This Month</h2>'+(S.tpl||BASE).map(t=>{const n=md.filter(d=>has(d,t.id)).length;return line(esc(t.n),n,md.length,n+'/'+md.length)}).join('')
++'<h2>Last 7 Days</h2>'+days.slice(0,7).map(d=>{const l=tasksOf(S.days[dk(d)]),ok=l.filter(t=>has(d,t.id)),no=l.filter(t=>!has(d,t.id));return `<div class="box"><b>${es(d)}</b><br>✅ ${ok.map(t=>esc(t.n)).join('፣ ')||'—'}<br>${dk(d)===today?'⏳ የቀሩ':'❌ የተዘለሉ'}፦ ${no.map(t=>esc(t.n)).join('፣ ')||'—'}</div>`}).join('')
++'<h2>Gear Total</h2>'+card([['ለመግዛት የቀሩ (ድምር)',br(totals().t)],['ገና የሚያስፈልግ ብር',br(totals().left)],['የተገዙት ድምር',br(totals().paid)],['ዋጋ ያልተጻፈላቸው',totals().none+' ዕቃ']])+'<h2>Gear Plan</h2>'+S.gear.map(x=>line(esc(x.n),x.ok?1:x.p?Math.min(S.fund,x.p):0,x.ok?1:x.p,x.ok?'✅':x.p?br(x.p):'ዋጋ የለም')).join('')
++'<h2>Expense History</h2>'+(S.exp.slice(-10).reverse().map(x=>`<div class="box">${esc(x[0])} · ${br(x[1])} · ${x[2]}</div>`).join('')||'<div class="box">ገና ወጪ አልተመዘገበም</div>')}
 function proj(){const v=(+$('pa').value||0)*(+$('pt').value||0);$('proj').innerHTML=`በወር፦ <b>${br(v)}</b><br>በዓመት፦ <b>${br(v*12)}</b><br>`+P.map(([n,p])=>`${n}፦ ${br(v*p)} በወር`).join('<br>')}
+$('gadd').onclick=()=>{const n=$('gn').value.trim();if(!n)return;S.gear.push({n,p:Math.max(0,+$('gp').value||0),ok:false});$('gn').value=$('gp').value='';save();extra();dash()};
 $('open').onclick=()=>{dash();document.body.classList.add('dash');scrollTo(0,0)};
 $('close').onclick=()=>{document.body.classList.remove('dash');scrollTo(0,0)};
 $('xadd').onclick=()=>{const a=+$('xa').value;if(!(a>0))return;S.exp.push([$('xn').value.trim()||'ወጪ',a,today]);$('xa').value=$('xn').value='';save();dash()};
@@ -312,7 +326,7 @@ let last=0;
 function fx(e){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const i=document.createElement('i');i.className='fx';i.style.left=e.clientX+'px';i.style.top=e.clientY+'px';document.body.append(i);setTimeout(()=>i.remove(),600)}
 addEventListener('pointerdown',fx);
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&Date.now()-last>60){last=Date.now();fx(e)}});
-setInterval(()=>{if(dk(new Date())!==today){pause();load();save();render();return}
+setInterval(()=>{if(dk(new Date())!==today){pause();load();save();render();daily();return}
 const id=D.run;if(!id)return;const t=D.tasks.find(x=>x.id===id),rem=t.m*60-secs(id);
 if(rem<=0){pause();D.sec[id]=t.m*60;D.done[id]=true;save();render();if(navigator.vibrate)navigator.vibrate(300);return}
 $('t-'+id).textContent=fmt(rem)},500);
